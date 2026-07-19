@@ -1,38 +1,9 @@
-<!-- <app-notification
-    [message]="notificationMessage"
-    [visible]="showNotification">
-</app-notification>
-<app-header></app-header>
-<app-slide-show></app-slide-show>
-<app-inputs
-
-    [taskToEdit]="selectedTask"
-
-    (taskAdded)="addTask($event)">
-
-</app-inputs>
-<app-tabs
-    (tabChanged)="changeTab($event)">
-</app-tabs>
-<app-task-list
-
-    [tasks]="tasks"
-
-    [selectedTab]="selectedTab"
-
-    (deleteTask)="deleteTask($event)"
-
-    (editTask)="startEdit($event)">
-
-</app-task-list>
-<app-footer></app-footer> -->
-
 <app-header></app-header>
 <app-notification></app-notification>
 <app-loading></app-loading>
 
-<div class="container mt-4">
+<main class="container mt-4 mb-5">
+  <router-outlet></router-outlet>
+</main>
 
-    <router-outlet></router-outlet>
-
-</div>
+<app-footer></app-footer>

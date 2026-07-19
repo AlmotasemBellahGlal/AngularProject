@@ -1,86 +1,70 @@
-
-
 <div class="auth-container">
+  <div class="auth-card">
 
-    <div class="auth-card">
-
-        <div class="text-center mb-4">
-
-            <h2>Welcome Back 👋</h2>
-
-            <p class="text-muted">
-                Login to manage your tasks
-            </p>
-
-        </div>
-
-       <form #loginForm="ngForm" (ngSubmit)="login()">
-
-    <div class="mb-3">
-
-        <label class="form-label">
-            Email
-        </label>
-
-        <input
-            type="email"
-            class="form-control"
-            name="email"
-            required
-            email
-            [(ngModel)]="email"
-            #emailInput="ngModel">
-
-        @if(emailInput.invalid && emailInput.touched){
-
-            <div class="text-danger mt-1">
-
-                Enter Valid Email
-
-            </div>
-
-        }
-
+    <div class="text-center mb-4">
+      <div class="auth-icon">🔐</div>
+      <h2 class="auth-title">Welcome Back</h2>
+      <p class="text-muted">Sign in to manage your tasks</p>
     </div>
 
-    <div class="mb-3">
+    @if(errorMessage) {
+      <div class="alert alert-danger d-flex align-items-center gap-2 mb-3" role="alert">
+        <span>⚠️</span>
+        <span>{{ errorMessage }}</span>
+      </div>
+    }
 
-        <label class="form-label">
-            Password
-        </label>
-
+    <form #loginForm="ngForm" (ngSubmit)="login()">
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="loginEmail">Email</label>
         <input
-            type="password"
-            class="form-control"
-            name="password"
-            required
-            minlength="6"
-            [(ngModel)]="password"
-            #passwordInput="ngModel">
-
-        @if(passwordInput.invalid && passwordInput.touched){
-
-            <div class="text-danger mt-1">
-
-                Password Must Be At Least 6 Characters
-
-            </div>
-
+          id="loginEmail"
+          type="email"
+          class="form-control"
+          name="email"
+          required
+          email
+          autocomplete="email"
+          placeholder="you@example.com"
+          [(ngModel)]="email"
+          #emailInput="ngModel"
+          [class.is-invalid]="emailInput.invalid && emailInput.touched">
+        @if(emailInput.invalid && emailInput.touched) {
+          <div class="invalid-feedback">Please enter a valid email address.</div>
         }
+      </div>
 
-    </div>
+      <div class="mb-4">
+        <label class="form-label fw-semibold" for="loginPassword">Password</label>
+        <input
+          id="loginPassword"
+          type="password"
+          class="form-control"
+          name="password"
+          required
+          minlength="6"
+          autocomplete="current-password"
+          placeholder="••••••••"
+          [(ngModel)]="password"
+          #passwordInput="ngModel"
+          [class.is-invalid]="passwordInput.invalid && passwordInput.touched">
+        @if(passwordInput.invalid && passwordInput.touched) {
+          <div class="invalid-feedback">Password must be at least 6 characters.</div>
+        }
+      </div>
 
-    <button
+      <button
         type="submit"
-        class="btn btn-primary w-100"
+        class="btn btn-primary w-100 btn-lg"
         [disabled]="loginForm.invalid">
-
         Login
+      </button>
+    </form>
 
-    </button>
-
-</form>
-
+    <div class="text-center mt-4">
+      <span class="text-muted">Don't have an account?</span>
+      <a routerLink="/signup" class="ms-1 fw-semibold">Sign up</a>
     </div>
 
+  </div>
 </div>

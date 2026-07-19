@@ -1,32 +1,46 @@
-
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { Router } from '@angular/router';
-
+import { Component, OnInit } from '@angular/core';
+import { RouterLink, RouterLinkActive, Router, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.html',
-  imports:[RouterLink],
-  styleUrl: './header.css',
+  imports: [RouterLink, RouterLinkActive],
+  styleUrl: './header.css'
 })
-export class Header {
- constructor(private router: Router){}
+export class Header implements OnInit {
+  currentUser: any = null;
+  isMobileMenuOpen: boolean = false;
 
-get currentUser(){
+  constructor(private router: Router) {}
 
-  return JSON.parse(
-    localStorage.getItem('currentUser') || 'null'
-  );
+  ngOnInit() {
+    // Refresh user on every navigation (handles login/logout transitions)
+    this.router.events
+      .pipe(filter(e => e instanceof NavigationEnd))
+      .subscribe(() => {
+        this.refreshUser();
+      });
+    this.refreshUser();
+  }
 
-}
+  refreshUser() {
+    const stored = localStorage.getItem('currentUser');
+    this.currentUser = stored ? JSON.parse(stored) : null;
+  }
 
-logout(){
+  toggleMobileMenu() {
+    this.isMobileMenuOpen = !this.isMobileMenuOpen;
+  }
 
-  localStorage.removeItem('currentUser');
+  closeMobileMenu() {
+    this.isMobileMenuOpen = false;
+  }
 
-  this.router.navigate(['/login']);
-
-}
-
+  logout() {
+    localStorage.removeItem('currentUser');
+    this.currentUser = null;
+    this.isMobileMenuOpen = false;
+    this.router.navigate(['/login']);
+  }
 }

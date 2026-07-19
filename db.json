@@ -111,6 +111,13 @@
       "password": "112233",
       "confirmPassword": "112233",
       "id": "LE95NqpT4-Y"
+    },
+    {
+      "fullName": "almotasem bellah",
+      "email": "A@gamil.com",
+      "password": "112233445566",
+      "confirmPassword": "112233445566",
+      "id": "oe3MnOnFr50"
     }
   ],
   "tasks": [
@@ -125,14 +132,14 @@
       "userId": "8-UYPMOTpgA"
     },
     {
-      "title": "Next.Js",
-      "description": "next",
+      "id": "Xqq08elam3w",
+      "title": "Next.Jsssssssssss",
+      "description": "nextssssssssssss",
       "priority": "medium",
       "dueDate": "2026-01-01",
       "category": "personal",
-      "done": false,
-      "userId": "8-UYPMOTpgA",
-      "id": "Xqq08elam3w"
+      "done": true,
+      "userId": "8-UYPMOTpgA"
     },
     {
       "title": "Next.Js",
@@ -150,7 +157,7 @@
       "priority": "low",
       "dueDate": "2026-01-01",
       "category": "personal",
-      "done": false,
+      "done": true,
       "userId": "8-UYPMOTpgA",
       "id": "cNTNzc0Jvww"
     },
@@ -160,7 +167,7 @@
       "priority": "high",
       "dueDate": "2026-01-01",
       "category": "personal",
-      "done": false,
+      "done": true,
       "userId": "8-UYPMOTpgA",
       "id": "P-2Dg6nwJc0"
     },
@@ -170,9 +177,19 @@
       "priority": "medium",
       "dueDate": "",
       "category": "personal",
-      "done": false,
+      "done": true,
       "userId": "8-UYPMOTpgA",
       "id": "oaLM8trGqyw"
+    },
+    {
+      "title": "asasd",
+      "description": "adsdasjb",
+      "priority": "low",
+      "dueDate": "2026-01-01",
+      "category": "personal",
+      "done": true,
+      "userId": "8-UYPMOTpgA",
+      "id": "J4vrO50mxoI"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -1,86 +1,67 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
 
-    <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" routerLink="/home">
+      🚀 <span>TaskFlow</span>
+    </a>
 
-        <a class="navbar-brand fw-bold">
-            TaskFlow 🚀
-        </a>
+    @if(currentUser) {
+      <button
+        class="navbar-toggler"
+        type="button"
+        (click)="toggleMobileMenu()"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-        @if(currentUser){
+      <div class="navbar-collapse" [class.show]="isMobileMenuOpen">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a
+              routerLink="/home"
+              routerLinkActive="active"
+              class="nav-link"
+              (click)="closeMobileMenu()">
+              🏠 Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              routerLink="/tasks"
+              routerLinkActive="active"
+              class="nav-link"
+              (click)="closeMobileMenu()">
+              📋 Tasks
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              routerLink="/form"
+              routerLinkActive="active"
+              class="nav-link"
+              (click)="closeMobileMenu()">
+              ➕ Add Task
+            </a>
+          </li>
+        </ul>
 
-            <div class="navbar-nav me-auto">
+        <div class="d-flex align-items-center gap-3 flex-wrap">
+          <span class="text-white user-greeting">
+            👤 {{ currentUser.fullName }}
+          </span>
+          <button class="btn btn-light btn-sm fw-semibold" (click)="logout()">
+            Logout
+          </button>
+        </div>
+      </div>
+    }
 
-                <a
-                    routerLink="/home"
-                    class="nav-link">
+    @else {
+      <div class="ms-auto d-flex gap-2">
+        <a routerLink="/login" class="btn btn-outline-light">Login</a>
+        <a routerLink="/signup" class="btn btn-warning fw-semibold">Sign Up</a>
+      </div>
+    }
 
-                    Home
-
-                </a>
-
-                <a
-                    routerLink="/tasks"
-                    class="nav-link">
-
-                    Tasks
-
-                </a>
-
-                <a
-                    routerLink="/form"
-                    class="nav-link">
-
-                    Add Task
-
-                </a>
-
-            </div>
-
-            <div class="d-flex align-items-center gap-3">
-
-                <span class="text-white">
-
-                    Welcome,
-                    {{currentUser.fullName}}
-
-                </span>
-
-                <button
-                    class="btn btn-light btn-sm"
-                    (click)="logout()">
-
-                    Logout
-
-                </button>
-
-            </div>
-
-        }
-
-        @else {
-
-            <div class="ms-auto d-flex gap-2">
-
-                <a
-                    routerLink="/login"
-                    class="btn btn-outline-light">
-
-                    Login
-
-                </a>
-
-                <a
-                    routerLink="/signup"
-                    class="btn btn-warning">
-
-                    Sign Up
-
-                </a>
-
-            </div>
-
-        }
-
-    </div>
-
+  </div>
 </nav>
