@@ -1,0 +1,46 @@
+.login-card{
+
+    max-width:500px;
+
+    margin:auto;
+
+    border:none;
+
+    border-radius:15px;
+}
+.auth-container{
+
+    min-height:80vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+.auth-card{
+
+    width:450px;
+
+    padding:35px;
+
+    background:white;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+
+}
+
+.form-control{
+
+    border-radius:10px;
+
+}
+
+.btn-primary{
+
+    border-radius:10px;
+
+    padding:12px;
+}

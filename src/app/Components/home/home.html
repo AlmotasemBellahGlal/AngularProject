@@ -1,0 +1,207 @@
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+
+            Manage Your Tasks Efficiently
+
+        </h1>
+
+        <p>
+
+            Organize your work,
+            increase productivity,
+            and never miss a deadline.
+
+        </p>
+
+@if(hasTasks){
+
+<a
+    routerLink="/tasks"
+    class="btn btn-primary btn-lg">
+
+    View My Tasks
+
+</a>
+
+}
+@else {
+
+<a
+    routerLink="/form"
+    class="btn btn-success btn-lg">
+
+    Create Your First Task
+
+</a>
+
+}
+
+    </div>
+
+</section>
+<div class="row mt-5">
+
+    <div class="col-md-4">
+
+        <div class="card stat-card shadow">
+
+            <div class="card-body text-center">
+
+                <h1>
+
+                    {{totalTasks}}
+
+                </h1>
+
+                <p>
+
+                    Total Tasks
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card stat-card shadow">
+
+            <div class="card-body text-center">
+
+                <h1>
+
+                    {{completedTasks}}
+
+                </h1>
+
+                <p>
+
+                    Completed Tasks
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card stat-card shadow">
+
+            <div class="card-body text-center">
+
+                <h1>
+
+                    {{pendingTasks}}
+
+                </h1>
+
+                <p>
+
+                    Pending Tasks
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="card mt-5 shadow border-0">
+
+    <div class="card-body p-4">
+
+        <h3 class="mb-4">
+
+            Productivity Overview 📊
+
+        </h3>
+
+        <div class="d-flex justify-content-between">
+
+            <span>
+
+                Progress
+
+            </span>
+
+            <span>
+
+                {{progressPercentage}}%
+
+            </span>
+
+        </div>
+
+        <div class="progress mt-2">
+
+            <div
+
+                class="progress-bar"
+
+                role="progressbar"
+
+                [style.width.%]="progressPercentage">
+
+                {{progressPercentage}}%
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="mt-3 text-center">
+
+    @if(progressPercentage === 100){
+
+        <h5 class="text-success">
+
+            🎉 All Tasks Completed!
+
+        </h5>
+
+    }
+
+    @else if(progressPercentage >= 70){
+
+        <h5 class="text-primary">
+
+            🚀 Great Progress!
+
+        </h5>
+
+    }
+
+    @else if(progressPercentage >= 40){
+
+        <h5 class="text-warning">
+
+            👍 Keep Going!
+
+        </h5>
+
+    }
+
+    @else{
+
+        <h5 class="text-danger">
+
+            💪 Let's Get Started!
+
+        </h5>
+
+    }
+
+</div>

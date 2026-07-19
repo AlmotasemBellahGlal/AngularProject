@@ -1,0 +1,33 @@
+
+    <div class="slide-show-container">
+<button class="arrow-btn" (click)="previous()">❮</button>
+
+        <div class="image-container">
+            <img [src]="images[currentIndex]" alt="Slide Image">
+        </div>
+<button class="arrow-btn" (click)="next()">❯</button>    </div>
+    <div class="controls">
+
+    <button class="control-btn start" (click)="start()">
+        Start
+    </button>
+
+    <div class="dots">
+
+        @for (image of images; track $index) {
+
+            <span
+                class="dot"
+                [class.active]="currentIndex === $index"
+                (click)="goTo($index)">
+            </span>
+
+        }
+
+    </div>
+
+    <button class="control-btn stop" (click)="stop()">
+        Stop
+    </button>
+
+</div>

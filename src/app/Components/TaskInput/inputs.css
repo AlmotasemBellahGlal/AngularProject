@@ -1,0 +1,123 @@
+/* ===========================
+   Form Container
+=========================== */
+
+.task-form {
+
+    width: 700px;
+
+    margin: 40px auto;
+
+    padding: 30px;
+
+    background: #ffffff;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.08),
+        0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* ===========================
+   Labels
+=========================== */
+
+.task-form label {
+
+    display: block;
+
+    margin-bottom: 8px;
+    margin-top: 15px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #333;
+}
+
+/* ===========================
+   Inputs & Selects
+=========================== */
+
+.task-form input,
+.task-form select {
+
+    width: 100%;
+
+    padding: 12px 15px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: all 0.3s ease;
+
+    box-sizing: border-box;
+}
+
+.task-form input:focus,
+.task-form select:focus {
+
+    border-color: #1286f3;
+
+    box-shadow: 0 0 0 3px rgba(18, 134, 243, 0.15);
+}
+
+/* ===========================
+   Button
+=========================== */
+
+.task-form button {
+
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #1286f3;
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.task-form button:hover {
+
+    background: #0f6fd0;
+
+    transform: translateY(-2px);
+}
+
+.task-form button:active {
+
+    transform: scale(0.98);
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 768px) {
+
+    .task-form {
+
+        width: 90%;
+
+        padding: 20px;
+    }
+}

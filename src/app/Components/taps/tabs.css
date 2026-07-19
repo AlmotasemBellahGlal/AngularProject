@@ -1,0 +1,39 @@
+.tabs-container{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    margin:20px 0;
+}
+
+.tabs-container button{
+
+    padding:12px 25px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#e2e8f0;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.tabs-container button:hover{
+
+    transform:translateY(-2px);
+}
+
+.tabs-container button.active{
+
+    background:#1286f3;
+
+    color:white;
+}

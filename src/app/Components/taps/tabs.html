@@ -1,0 +1,27 @@
+<div class="tabs-container">
+
+    <button
+        [class.active]="selectedTab === 'all'"
+        (click)="selectTab('all')">
+
+        All Tasks
+
+    </button>
+
+    <button
+        [class.active]="selectedTab === 'done'"
+        (click)="selectTab('done')">
+
+        Done
+
+    </button>
+
+    <button
+        [class.active]="selectedTab === 'notDone'"
+        (click)="selectTab('notDone')">
+
+        Not Done
+
+    </button>
+
+</div>

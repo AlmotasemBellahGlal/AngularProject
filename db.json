@@ -1,0 +1,179 @@
+{
+  "users": [
+    {
+      "fullName": "Almotasem Bellah Glal",
+      "email": "asoma.glal2020@gmail.com",
+      "password": "123456789",
+      "confirmPassword": "123456789",
+      "id": "8-UYPMOTpgA"
+    },
+    {
+      "fullName": "Almotasem Bellah Glal",
+      "email": "asoma.glal2020@gmail.com",
+      "password": "123456789",
+      "confirmPassword": "123456789",
+      "id": "h-E9DZAU-fM"
+    },
+    {
+      "fullName": "Almotasem Bellah Glal",
+      "email": "asoma.glal2020@gmail.com",
+      "password": "123456789",
+      "confirmPassword": "123456789",
+      "id": "NopZM0Dll08"
+    },
+    {
+      "fullName": "Almotasem Bellah Glal",
+      "email": "almotasembellahglal@gmail.com",
+      "password": "01120523564",
+      "confirmPassword": "01120523564",
+      "id": "nfOrXGxMR3g"
+    },
+    {
+      "fullName": "Almotasem Bellah Glal",
+      "email": "almotasembellahglal@gmail.com",
+      "password": "01120523564",
+      "confirmPassword": "01120523564",
+      "id": "UZ01HPH-pUY"
+    },
+    {
+      "fullName": "Almotasem Bellah Glal",
+      "email": "almotasembellahglal@gmail.com",
+      "password": "01120523564",
+      "confirmPassword": "01120523564",
+      "id": "Ks0O5HM1T9A"
+    },
+    {
+      "fullName": "Almotasem Bellah Glal",
+      "email": "almotasembellahglal@gmail.com",
+      "password": "01120523564",
+      "confirmPassword": "01120523564",
+      "id": "fGb2G_T90ik"
+    },
+    {
+      "fullName": "Almotasem Bellah Glal",
+      "email": "almotasembellahglal@gmail.com",
+      "password": "01120523564",
+      "confirmPassword": "01120523564",
+      "id": "7nMjBbxKqHg"
+    },
+    {
+      "fullName": "Almotasem Bellah Glal",
+      "email": "almotasembellahglal@gmail.com",
+      "password": "01120523564",
+      "confirmPassword": "01120523564",
+      "id": "fHLuhgTlOhc"
+    },
+    {
+      "fullName": "Almotasem Bellah Glal",
+      "email": "almotasembellahglal@gmail.com",
+      "password": "01120523564",
+      "confirmPassword": "01120523564",
+      "id": "RY6575E-6gc"
+    },
+    {
+      "fullName": "Almotasem Bellah Glal",
+      "email": "almotasembellahglal@gmail.com",
+      "password": "01120523564",
+      "confirmPassword": "01120523564",
+      "id": "Ukv6qAkclzk"
+    },
+    {
+      "fullName": "Almotasem Bellah Glal",
+      "email": "almotasembellahglal@gmail.com",
+      "password": "01120523564",
+      "confirmPassword": "01120523564",
+      "id": "t06d48fNcnY"
+    },
+    {
+      "fullName": "Almotasem Bellah Glal",
+      "email": "almotasembellahglal@gmail.com",
+      "password": "01120523564",
+      "confirmPassword": "01120523564",
+      "id": "a3sSTpmiVbI"
+    },
+    {
+      "fullName": "Almotasem Bellah Glal",
+      "email": "almotasembellahglal@gmail.com",
+      "password": "01120523564",
+      "confirmPassword": "01120523564",
+      "id": "NbvntuUpQ_4"
+    },
+    {
+      "fullName": "Almotasem Bellah Glal",
+      "email": "almotasembellahglal@gmail.com",
+      "password": "01120523564",
+      "confirmPassword": "01120523564",
+      "id": "PNQN2EWf5_s"
+    },
+    {
+      "fullName": "المعتصم بالله جلال",
+      "email": "asoma.glal2020@gmail.com",
+      "password": "112233",
+      "confirmPassword": "112233",
+      "id": "LE95NqpT4-Y"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "6jeKrhM5QJY",
+      "title": "angular funds",
+      "description": "angular",
+      "priority": "high",
+      "dueDate": "2027-01-01",
+      "category": "personal",
+      "done": true,
+      "userId": "8-UYPMOTpgA"
+    },
+    {
+      "title": "Next.Js",
+      "description": "next",
+      "priority": "medium",
+      "dueDate": "2026-01-01",
+      "category": "personal",
+      "done": false,
+      "userId": "8-UYPMOTpgA",
+      "id": "Xqq08elam3w"
+    },
+    {
+      "title": "Next.Js",
+      "description": "next",
+      "priority": "medium",
+      "dueDate": "2026-01-01",
+      "category": "personal",
+      "done": true,
+      "userId": "8-UYPMOTpgA",
+      "id": "CuWsks0dQxU"
+    },
+    {
+      "title": "ES6",
+      "description": "Ecma script",
+      "priority": "low",
+      "dueDate": "2026-01-01",
+      "category": "personal",
+      "done": false,
+      "userId": "8-UYPMOTpgA",
+      "id": "cNTNzc0Jvww"
+    },
+    {
+      "title": "C#",
+      "description": "C Sharp",
+      "priority": "high",
+      "dueDate": "2026-01-01",
+      "category": "personal",
+      "done": false,
+      "userId": "8-UYPMOTpgA",
+      "id": "P-2Dg6nwJc0"
+    },
+    {
+      "title": "شيش",
+      "description": "نتسىبن",
+      "priority": "medium",
+      "dueDate": "",
+      "category": "personal",
+      "done": false,
+      "userId": "8-UYPMOTpgA",
+      "id": "oaLM8trGqyw"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

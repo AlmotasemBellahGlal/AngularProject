@@ -1,0 +1,96 @@
+<div
+  class="task-card"
+  [class.completed]="task.done">
+
+    <div class="card-header">
+
+        <h4>
+
+            {{task.title}}
+
+        </h4>
+
+<span
+  class="priority"
+  [ngClass]="{
+    'high': task.priority === 'high',
+    'medium': task.priority === 'medium',
+    'low': task.priority === 'low'
+  }">
+
+  {{task.priority}}
+
+</span>
+
+    </div>
+
+    <p class="description">
+
+        {{task.description}}
+
+    </p>
+
+    <div class="task-info">
+
+        <span>
+            📅 {{task.dueDate}}
+        </span>
+
+        <span>
+            🏷 {{task.category}}
+        </span>
+
+    </div>
+
+    @if(task.done){
+
+        <div class="status completed-status">
+
+            ✅ Completed
+
+        </div>
+
+    }
+    @else {
+
+        <div class="status pending-status">
+
+            ⏳ Pending
+
+        </div>
+
+    }
+
+    <div class="actions">
+
+        @if(!task.done){
+
+            <button
+              class="btn btn-success"
+              (click)="markDone()">
+
+              Mark Done
+
+            </button>
+
+        }
+
+        <button
+          class="btn btn-warning"
+          (click)="editCurrentTask()">
+
+          Edit
+
+        </button>
+
+        <button
+          class="btn btn-danger"
+          (click)="onDelete()">
+
+          Delete
+
+        </button>
+
+    </div>
+
+</div>

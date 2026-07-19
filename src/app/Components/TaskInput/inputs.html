@@ -1,0 +1,37 @@
+<div class="task-form">
+
+    <label>Task Title:</label>
+    <input type="text" placeholder="Task Title" [(ngModel)]="taskTitle">
+
+    <label>Task Description:</label>
+    <input type="text" placeholder="Task Description" [(ngModel)]="taskDescription">
+
+    <label>Task Priority:</label>
+    <select [(ngModel)]="taskPriority">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+    </select>
+
+    <label>Due Date:</label>
+    <input type="date" [(ngModel)]="dueDate">
+
+    <label>Category:</label>
+    <select [(ngModel)]="category">
+        <option value="work">Work</option>
+        <option value="personal">Personal</option>
+        <option value="study">Study</option>
+    </select>
+
+    <label>Tags:</label>
+    <input type="text" placeholder="Add a new tag" [(ngModel)]="tags">
+
+  <button
+    type="button"
+    (click)="addTask()">
+
+    {{isEditMode ? 'Update Task' : 'Add Task'}}
+
+</button>
+
+</div>

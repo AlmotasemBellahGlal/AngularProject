@@ -1,0 +1,86 @@
+
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="text-center mb-4">
+
+            <h2>Welcome Back 👋</h2>
+
+            <p class="text-muted">
+                Login to manage your tasks
+            </p>
+
+        </div>
+
+       <form #loginForm="ngForm" (ngSubmit)="login()">
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Email
+        </label>
+
+        <input
+            type="email"
+            class="form-control"
+            name="email"
+            required
+            email
+            [(ngModel)]="email"
+            #emailInput="ngModel">
+
+        @if(emailInput.invalid && emailInput.touched){
+
+            <div class="text-danger mt-1">
+
+                Enter Valid Email
+
+            </div>
+
+        }
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">
+            Password
+        </label>
+
+        <input
+            type="password"
+            class="form-control"
+            name="password"
+            required
+            minlength="6"
+            [(ngModel)]="password"
+            #passwordInput="ngModel">
+
+        @if(passwordInput.invalid && passwordInput.touched){
+
+            <div class="text-danger mt-1">
+
+                Password Must Be At Least 6 Characters
+
+            </div>
+
+        }
+
+    </div>
+
+    <button
+        type="submit"
+        class="btn btn-primary w-100"
+        [disabled]="loginForm.invalid">
+
+        Login
+
+    </button>
+
+</form>
+
+    </div>
+
+</div>

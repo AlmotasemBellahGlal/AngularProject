@@ -1,0 +1,60 @@
+.task-list-section {
+
+    width: 90%;
+
+    max-width: 1200px;
+
+    margin: 50px auto;
+}
+
+/* Title */
+
+.task-list-section h2 {
+
+    text-align: center;
+
+    font-size: 36px;
+
+    color: #1e293b;
+
+    margin-bottom: 10px;
+}
+
+.subtitle {
+
+    text-align: center;
+
+    color: #64748b;
+
+    margin-bottom: 40px;
+
+    font-size: 18px;
+}
+
+/* Cards Container */
+
+.tasks-container {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(320px, 1fr));
+
+    gap: 25px;
+}
+.empty-state{
+
+    text-align:center;
+
+    padding:40px;
+
+    background:#f8fafc;
+
+    border-radius:12px;
+
+    color:#64748b;
+
+    font-size:20px;
+
+    font-weight:600;
+}

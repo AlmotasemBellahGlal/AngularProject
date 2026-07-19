@@ -1,0 +1,100 @@
+<h2>My Tasks</h2>
+<div class="d-flex gap-2 mb-3">
+
+    <button
+
+        class="btn btn-primary"
+
+        (click)="changeFilter('all')">
+
+        All
+
+    </button>
+
+    <button
+
+        class="btn btn-success"
+
+        (click)="changeFilter('completed')">
+
+        Completed
+
+    </button>
+
+    <button
+
+        class="btn btn-warning"
+
+        (click)="changeFilter('pending')">
+
+        Pending
+
+    </button>
+
+</div>
+<div class="mb-4">
+
+   <input
+
+    type="text"
+
+    class="form-control"
+
+    [(ngModel)]="searchText"
+
+    (input)="currentPage = 1"
+>
+
+</div>
+<div class="row g-4">
+
+    @for(task of getPaginatedTasks(); track task.id){
+
+        <div class="col-lg-4 col-md-6">
+
+            <app-task-card
+
+                [task]="task"
+
+                (deleteTask)="deleteTask($event)"
+                (doneTask)="markAsDone($event)"
+
+                (editTask)="startEdit($event)">
+
+            </app-task-card>
+
+        </div>
+
+    }
+
+</div>
+<div class="d-flex justify-content-center gap-2 mt-4">
+
+<button
+    class="btn btn-outline-primary"
+    (click)="previousPage()">
+
+    Previous
+
+</button>
+
+<span
+    class="align-self-center">
+
+    Page {{currentPage}}
+
+    of
+
+    {{getTotalPages()}}
+
+</span>
+
+<button
+    class="btn btn-outline-primary"
+    (click)="nextPage()">
+
+    Next
+
+</button>
+
+</div>
