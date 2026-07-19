@@ -118,12 +118,24 @@
       "password": "112233445566",
       "confirmPassword": "112233445566",
       "id": "oe3MnOnFr50"
+    },
+    {
+      "fullName": "almotasem bellah",
+      "email": "A@gamil.com",
+      "password": "123456789",
+      "id": "brR7Jd1x8Vk"
+    },
+    {
+      "fullName": "asoma glal",
+      "email": "aa@gmail.com",
+      "password": "123456",
+      "id": "rfEj9LfM4ps"
     }
   ],
   "tasks": [
     {
       "id": "6jeKrhM5QJY",
-      "title": "angular funds",
+      "title": "angular fundss",
       "description": "angular",
       "priority": "high",
       "dueDate": "2027-01-01",
@@ -142,14 +154,14 @@
       "userId": "8-UYPMOTpgA"
     },
     {
+      "id": "CuWsks0dQxU",
       "title": "Next.Js",
       "description": "next",
       "priority": "medium",
       "dueDate": "2026-01-01",
       "category": "personal",
       "done": true,
-      "userId": "8-UYPMOTpgA",
-      "id": "CuWsks0dQxU"
+      "userId": "8-UYPMOTpgA"
     },
     {
       "title": "ES6",
@@ -190,6 +202,16 @@
       "done": true,
       "userId": "8-UYPMOTpgA",
       "id": "J4vrO50mxoI"
+    },
+    {
+      "title": "adsds",
+      "description": "adasdsadsa",
+      "priority": "medium",
+      "dueDate": "2026-07-19",
+      "category": "personal",
+      "done": false,
+      "userId": "8-UYPMOTpgA",
+      "id": "oL1LOt2FgNM"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -1,6 +1,107 @@
-/* You can add global styles to this file, and also import other style files */
-body{
+/* ============================================================
+   Global Design System — TaskFlow (Violet Theme)
+   Primary:  #7c3aed   Accent: #a855f7   Dark: #1a0533
+============================================================ */
 
-    background:#f4f7fb;
+/* ── CSS Custom Properties ── */
+:root {
+  --primary:        #7c3aed;
+  --primary-light:  #a855f7;
+  --primary-dark:   #5b21b6;
+  --primary-glow:   rgba(124, 58, 237, 0.25);
+  --accent:         #f59e0b;
+  --success:        #10b981;
+  --danger:         #ef4444;
+  --warning:        #f59e0b;
 
+  --bg-app:         #f5f3ff;
+  --bg-card:        #ffffff;
+  --bg-card-alt:    #faf9ff;
+
+  --text-primary:   #1a0533;
+  --text-secondary: #6b7280;
+  --text-muted:     #9ca3af;
+
+  --border:         #e8e0f8;
+  --border-focus:   #7c3aed;
+
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+
+  --shadow-sm:  0 1px 6px rgba(124, 58, 237, 0.08);
+  --shadow-md:  0 4px 20px rgba(124, 58, 237, 0.12);
+  --shadow-lg:  0 12px 40px rgba(124, 58, 237, 0.18);
+
+  --transition: 0.2s ease;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background: var(--bg-app);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.6;
+}
+html { scroll-behavior: smooth; }
+
+/* ── Focus ring ── */
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Links ── */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+a:hover { color: var(--primary-dark); text-decoration: underline; }
+
+/* ── Bootstrap overrides – primary color → violet ── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light)) !important;
+  border-color: var(--primary) !important;
+  color: #fff !important;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all var(--transition);
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary)) !important;
+  border-color: var(--primary-dark) !important;
+  box-shadow: 0 6px 18px var(--primary-glow) !important;
+  transform: translateY(-1px);
+}
+.btn-primary:disabled {
+  opacity: 0.55;
+}
+
+.btn-outline-primary {
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+}
+.btn-outline-primary:hover {
+  background: var(--primary) !important;
+  color: #fff !important;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, var(--primary), var(--primary-light)) !important;
+}
+
+/* ── Scrollbar styling ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary-light); }
+
+/* ── Responsive container padding ── */
+@media (max-width: 576px) {
+  .container { padding-left: 16px; padding-right: 16px; }
 }

@@ -1,37 +1,94 @@
 <div class="task-form">
 
-    <label>Task Title:</label>
-    <input type="text" placeholder="Task Title" [(ngModel)]="taskTitle">
+  <div class="form-header mb-4">
+    <h2 class="form-title">{{ isEditMode ? '✏️ Edit Task' : '➕ Add New Task' }}</h2>
+    <p class="form-subtitle">{{ isEditMode ? 'Update the task details below.' : 'Fill in the details to create a new task.' }}</p>
+  </div>
 
-    <label>Task Description:</label>
-    <input type="text" placeholder="Task Description" [(ngModel)]="taskDescription">
+  <div class="mb-3">
+    <label class="form-label fw-semibold" for="taskTitle">Task Title <span class="text-danger">*</span></label>
+    <input
+      id="taskTitle"
+      type="text"
+      class="form-control"
+      placeholder="e.g. Complete Angular project"
+      [(ngModel)]="taskTitle"
+      [class.is-invalid]="formSubmitted && !taskTitle.trim()">
+    @if(formSubmitted && !taskTitle.trim()) {
+      <div class="invalid-feedback">Task title is required.</div>
+    }
+  </div>
 
-    <label>Task Priority:</label>
-    <select [(ngModel)]="taskPriority">
-        <option value="low">Low</option>
-        <option value="medium">Medium</option>
-        <option value="high">High</option>
-    </select>
+  <div class="mb-3">
+    <label class="form-label fw-semibold" for="taskDescription">Description <span class="text-danger">*</span></label>
+    <textarea
+      id="taskDescription"
+      class="form-control"
+      rows="3"
+      placeholder="Describe your task..."
+      [(ngModel)]="taskDescription"
+      [class.is-invalid]="formSubmitted && !taskDescription.trim()">
+    </textarea>
+    @if(formSubmitted && !taskDescription.trim()) {
+      <div class="invalid-feedback">Description is required.</div>
+    }
+  </div>
 
-    <label>Due Date:</label>
-    <input type="date" [(ngModel)]="dueDate">
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label class="form-label fw-semibold" for="taskPriority">Priority <span class="text-danger">*</span></label>
+      <select
+        id="taskPriority"
+        class="form-select"
+        [(ngModel)]="taskPriority"
+        [class.is-invalid]="formSubmitted && !taskPriority">
+        <option value="" disabled>Select priority...</option>
+        <option value="low">🟢 Low</option>
+        <option value="medium">🟡 Medium</option>
+        <option value="high">🔴 High</option>
+      </select>
+      @if(formSubmitted && !taskPriority) {
+        <div class="invalid-feedback">Please select a priority.</div>
+      }
+    </div>
 
-    <label>Category:</label>
-    <select [(ngModel)]="category">
-        <option value="work">Work</option>
-        <option value="personal">Personal</option>
-        <option value="study">Study</option>
-    </select>
+    <div class="col-md-6">
+      <label class="form-label fw-semibold" for="category">Category <span class="text-danger">*</span></label>
+      <select
+        id="category"
+        class="form-select"
+        [(ngModel)]="category"
+        [class.is-invalid]="formSubmitted && !category">
+        <option value="" disabled>Select category...</option>
+        <option value="work">💼 Work</option>
+        <option value="personal">👤 Personal</option>
+        <option value="study">📚 Study</option>
+      </select>
+      @if(formSubmitted && !category) {
+        <div class="invalid-feedback">Please select a category.</div>
+      }
+    </div>
+  </div>
 
-    <label>Tags:</label>
-    <input type="text" placeholder="Add a new tag" [(ngModel)]="tags">
+  <div class="mb-4">
+    <label class="form-label fw-semibold" for="dueDate">Due Date</label>
+    <input
+      id="dueDate"
+      type="date"
+      class="form-control"
+      [(ngModel)]="dueDate">
+    <div class="form-text">Optional — leave blank if no deadline.</div>
+  </div>
 
-  <button
-    type="button"
-    (click)="addTask()">
-
-    {{isEditMode ? 'Update Task' : 'Add Task'}}
-
-</button>
+  <div class="d-flex gap-3">
+    <button type="button" class="btn btn-primary flex-grow-1 btn-submit" (click)="addTask()">
+      {{ isEditMode ? '💾 Update Task' : '➕ Add Task' }}
+    </button>
+    @if(isEditMode) {
+      <button type="button" class="btn btn-outline-secondary btn-cancel" (click)="clearForm()">
+        Cancel
+      </button>
+    }
+  </div>
 
 </div>

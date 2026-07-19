@@ -1,71 +1,40 @@
-// import { Component, EventEmitter, Input, Output } from "@angular/core";
-
-// @Component({
-//     selector:'taskcard',
-//     templateUrl:'./TaskCard.html',
-//     styleUrl:'./TaskCard.css'   
-// })
-
-// export class TaskCard{
-//     @Input() task:any;
-
-//     markAsDone(){
-//   this.task.isDone = true;
-// }
-// @Output()
-// editTask = new EventEmitter<any>();
-
-// editCurrentTask(){
-
-//   this.editTask.emit(this.task);
-
-// }
-
-// @Output()
-// deleteTask = new EventEmitter<any>();
-
-
-// deleteCurrentTask(){
-
-//   this.deleteTask.emit(this.task);
-
-// }
-// }
-
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Task } from '../../Models/task';
-import { CommonModule } from '@angular/common';
+import { CommonModule, TitleCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-task-card',
-  templateUrl: './taskcard.html',
-  styleUrl: './taskcard.css',
-  imports: [CommonModule]
+  templateUrl: './TaskCard.html',
+  styleUrl: './TaskCard.css',
+  imports: [CommonModule, TitleCasePipe]
 })
 export class TaskCard {
-
   @Input() task!: Task;
-  @Output()
-editTask = new EventEmitter<Task>();
-editCurrentTask(){
 
-  this.editTask.emit(this.task);
-
-}
-  
-@Output()
-doneTask = new EventEmitter<any>();
+  @Output() editTask = new EventEmitter<Task>();
+  @Output() doneTask = new EventEmitter<Task>();
   @Output() deleteTask = new EventEmitter<string>();
 
-  onDelete(){
+  showDeleteModal: boolean = false;
 
-    this.deleteTask.emit(this.task.id);
-
+  editCurrentTask() {
+    this.editTask.emit(this.task);
   }
-  markDone(){
 
-  this.doneTask.emit(this.task);
+  markDone() {
+    this.doneTask.emit(this.task);
+  }
 
-}
+  confirmDelete() {
+    this.showDeleteModal = true;
+  }
 
+  cancelDelete() {
+    this.showDeleteModal = false;
+  }
+
+  onDelete() {
+    this.showDeleteModal = false;
+    this.deleteTask.emit(this.task.id);
+  }
 }

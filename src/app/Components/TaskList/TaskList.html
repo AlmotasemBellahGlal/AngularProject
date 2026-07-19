@@ -1,38 +1,22 @@
 <section class="task-list-section">
+  <h2>Task List</h2>
+  <p class="subtitle">Manage your daily tasks and track your progress efficiently.</p>
 
-    <h2>Task List</h2>
+  <div class="tasks-container">
+    @if(getFilteredTasks().length === 0) {
+      <div class="empty-state">
+        <div style="font-size: 3rem; margin-bottom: 12px;">📭</div>
+        <p>No Tasks Found</p>
+      </div>
+    }
 
-    <p class="subtitle">
-        Manage your daily tasks and track your progress efficiently.
-    </p>
-   
-
-    <div class="tasks-container">
-        @if(getFilteredTasks().length === 0){
-
-    <div class="empty-state">
-
-        No Tasks Found 📭
-
-    </div>
-
-}
-
-        @for(task of getFilteredTasks(); track $index){
-
-<app-task-card
-
- [task]="task"
-
-    (deleteTask)="onDelete($event)"
-
-    (doneTask)="onDone($event)"
-
-    (editTask)="onEdit($event)">
-
-</app-task-card>
-}
-
-    </div>
-
+    @for(task of getFilteredTasks(); track task.id) {
+      <app-task-card
+        [task]="task"
+        (deleteTask)="onDelete($event)"
+        (doneTask)="onDone($event)"
+        (editTask)="onEdit($event)">
+      </app-task-card>
+    }
+  </div>
 </section>

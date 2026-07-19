@@ -1,65 +1,50 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+<nav class="navbar navbar-expand-lg shadow-sm">
   <div class="container">
 
-    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" routerLink="/home">
-      🚀 <span>TaskFlow</span>
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/home">
+      🚀 TaskFlow
     </a>
 
     @if(currentUser) {
       <button
-        class="navbar-toggler"
+        class="navbar-toggler border-0"
         type="button"
         (click)="toggleMobileMenu()"
-        aria-label="Toggle navigation">
+        aria-label="Toggle navigation"
+        style="filter: invert(1);">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="navbar-collapse" [class.show]="isMobileMenuOpen">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
           <li class="nav-item">
-            <a
-              routerLink="/home"
-              routerLinkActive="active"
-              class="nav-link"
-              (click)="closeMobileMenu()">
+            <a routerLink="/home" routerLinkActive="active" class="nav-link" (click)="closeMobileMenu()">
               🏠 Home
             </a>
           </li>
           <li class="nav-item">
-            <a
-              routerLink="/tasks"
-              routerLinkActive="active"
-              class="nav-link"
-              (click)="closeMobileMenu()">
+            <a routerLink="/tasks" routerLinkActive="active" class="nav-link" (click)="closeMobileMenu()">
               📋 Tasks
             </a>
           </li>
           <li class="nav-item">
-            <a
-              routerLink="/form"
-              routerLinkActive="active"
-              class="nav-link"
-              (click)="closeMobileMenu()">
+            <a routerLink="/form" routerLinkActive="active" class="nav-link" (click)="closeMobileMenu()">
               ➕ Add Task
             </a>
           </li>
         </ul>
 
-        <div class="d-flex align-items-center gap-3 flex-wrap">
-          <span class="text-white user-greeting">
-            👤 {{ currentUser.fullName }}
-          </span>
-          <button class="btn btn-light btn-sm fw-semibold" (click)="logout()">
-            Logout
-          </button>
+        <div class="d-flex align-items-center gap-2 flex-wrap user-row">
+          <span class="user-greeting">👤 {{ currentUser.fullName }}</span>
+          <button class="btn-logout" (click)="logout()">Logout</button>
         </div>
       </div>
     }
 
     @else {
       <div class="ms-auto d-flex gap-2">
-        <a routerLink="/login" class="btn btn-outline-light">Login</a>
-        <a routerLink="/signup" class="btn btn-warning fw-semibold">Sign Up</a>
+        <a routerLink="/login" class="btn-nav-login">Login</a>
+        <a routerLink="/signup" class="btn-nav-signup">Sign Up</a>
       </div>
     }
 

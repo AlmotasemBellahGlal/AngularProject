@@ -1,33 +1,35 @@
+<section class="slideshow" aria-label="Image slideshow">
 
-    <div class="slide-show-container">
-<button class="arrow-btn" (click)="previous()">❮</button>
+  <div class="slide-track">
+    <button class="arrow-btn" (click)="previous()" aria-label="Previous slide">❮</button>
 
-        <div class="image-container">
-            <img [src]="images[currentIndex]" alt="Slide Image">
-        </div>
-<button class="arrow-btn" (click)="next()">❯</button>    </div>
-    <div class="controls">
-
-    <button class="control-btn start" (click)="start()">
-        Start
-    </button>
-
-    <div class="dots">
-
-        @for (image of images; track $index) {
-
-            <span
-                class="dot"
-                [class.active]="currentIndex === $index"
-                (click)="goTo($index)">
-            </span>
-
-        }
-
+    <div class="image-container">
+      <img
+        [src]="images[currentIndex]"
+        alt="Slide {{ currentIndex + 1 }} of {{ images.length }}"
+        loading="lazy">
     </div>
 
-    <button class="control-btn stop" (click)="stop()">
-        Stop
-    </button>
+    <button class="arrow-btn" (click)="next()" aria-label="Next slide">❯</button>
+  </div>
 
-</div>
+  <div class="controls">
+    <button class="control-btn start" (click)="start()" aria-label="Start auto-play">▶ Play</button>
+
+    <div class="dots" role="tablist" aria-label="Slide indicators">
+      @for(image of images; track $index) {
+        <button
+          class="dot"
+          role="tab"
+          [class.active]="currentIndex === $index"
+          [attr.aria-selected]="currentIndex === $index"
+          [attr.aria-label]="'Go to slide ' + ($index + 1)"
+          (click)="goTo($index)">
+        </button>
+      }
+    </div>
+
+    <button class="control-btn stop" (click)="stop()" aria-label="Stop auto-play">■ Stop</button>
+  </div>
+
+</section>

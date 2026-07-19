@@ -1,60 +1,37 @@
 .task-list-section {
-
-    width: 90%;
-
-    max-width: 1200px;
-
-    margin: 50px auto;
+  width: 90%;
+  max-width: 1200px;
+  margin: 50px auto;
 }
 
-/* Title */
-
 .task-list-section h2 {
-
-    text-align: center;
-
-    font-size: 36px;
-
-    color: #1e293b;
-
-    margin-bottom: 10px;
+  text-align: center;
+  font-size: 2.2rem;
+  color: #1e293b;
+  font-weight: 700;
+  margin-bottom: 8px;
 }
 
 .subtitle {
-
-    text-align: center;
-
-    color: #64748b;
-
-    margin-bottom: 40px;
-
-    font-size: 18px;
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 40px;
+  font-size: 1.05rem;
 }
-
-/* Cards Container */
 
 .tasks-container {
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(auto-fit, minmax(320px, 1fr));
-
-    gap: 25px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
 }
-.empty-state{
 
-    text-align:center;
-
-    padding:40px;
-
-    background:#f8fafc;
-
-    border-radius:12px;
-
-    color:#64748b;
-
-    font-size:20px;
-
-    font-weight:600;
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 16px;
+  color: #64748b;
+  font-size: 1.1rem;
+  font-weight: 600;
 }

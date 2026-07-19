@@ -1,217 +1,132 @@
-/* ===========================
-   Carousel Container
-=========================== */
-
-.slide-show-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 25px;
-
-    margin: 40px auto;
-    padding: 20px;
+.slideshow {
+  padding: 30px 16px;
 }
 
-/* ===========================
-   Image Container
-=========================== */
+.slide-track {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
 
 .image-container {
-    width: 750px;
-    height: 420px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    background: #f8fafc;
-
-    border: 4px solid #1286f3;
-    border-radius: 18px;
-
-    overflow: hidden;
-
-    box-shadow:
-        0 10px 25px rgba(0, 0, 0, 0.15),
-        0 4px 10px rgba(0, 0, 0, 0.08);
-
-    transition: all 0.3s ease;
+  flex: 1;
+  max-width: 720px;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f8fafc;
+  border: 3px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s;
 }
 
 .image-container:hover {
-    transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
 }
 
 .image-container img {
-    max-width: 100%;
-    max-height: 100%;
-
-    object-fit: contain;
-
-    transition: all 0.4s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
 }
 
-/* ===========================
-   Arrow Buttons
-=========================== */
-
+/* Arrow buttons */
 .arrow-btn {
-    width: 60px;
-    height: 60px;
-
-    border: none;
-    border-radius: 50%;
-
-    background: #1286f3;
-    color: white;
-
-    font-size: 28px;
-    font-weight: bold;
-
-    cursor: pointer;
-
-    box-shadow: 0 6px 15px rgba(18, 134, 243, 0.3);
-
-    transition: all 0.3s ease;
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  background: #0d6efd;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(13, 110, 253, 0.3);
+  transition: all 0.2s;
+  flex-shrink: 0;
 }
 
 .arrow-btn:hover {
-    background: #0f6fd0;
-
-    transform: scale(1.1);
-
-    box-shadow: 0 10px 20px rgba(18, 134, 243, 0.4);
+  background: #0b5ed7;
+  transform: scale(1.08);
 }
 
 .arrow-btn:active {
-    transform: scale(0.95);
+  transform: scale(0.95);
 }
 
-/* ===========================
-   Controls Section
-=========================== */
-
+/* Controls */
 .controls {
-    width: 750px;
-
-    margin: 30px auto;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin-top: 20px;
+  flex-wrap: wrap;
 }
-
-/* ===========================
-   Start / Stop Buttons
-=========================== */
 
 .control-btn {
-    min-width: 120px;
-
-    padding: 12px 24px;
-
-    border: none;
-    border-radius: 10px;
-
-    color: white;
-
-    font-size: 16px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition: all 0.3s ease;
+  padding: 10px 24px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
 }
 
-.start {
-    background: #22c55e;
-}
+.start { background: #22c55e; }
+.start:hover { background: #16a34a; transform: translateY(-1px); }
 
-.start:hover {
-    background: #16a34a;
-    transform: translateY(-2px);
-}
+.stop { background: #ef4444; }
+.stop:hover { background: #dc2626; transform: translateY(-1px); }
 
-.stop {
-    background: #ef4444;
-}
-
-.stop:hover {
-    background: #dc2626;
-    transform: translateY(-2px);
-}
-
-/* ===========================
-   Dots
-=========================== */
-
+/* Dots */
 .dots {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    gap: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }
 
 .dot {
-    width: 16px;
-    height: 16px;
-
-    border-radius: 50%;
-
-    border: 2px solid #1286f3;
-
-    cursor: pointer;
-
-    transition: all 0.3s ease;
-}
-
-.dot:hover {
-    transform: scale(1.25);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #0d6efd;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s;
 }
 
 .dot.active {
-    background: #1286f3;
-
-    transform: scale(1.2);
-
-    box-shadow: 0 0 10px rgba(18, 134, 243, 0.5);
+  background: #0d6efd;
+  transform: scale(1.3);
 }
 
-/* ===========================
-   Responsive
-=========================== */
-
-@media (max-width: 900px) {
-
-    .slide-show-container {
-        gap: 10px;
-    }
-
-    .image-container {
-        width: 90%;
-        height: 320px;
-    }
-
-    .controls {
-        width: 90%;
-    }
-
-    .arrow-btn {
-        width: 50px;
-        height: 50px;
-        font-size: 22px;
-    }
+.dot:hover {
+  transform: scale(1.2);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
+  .image-container {
+    height: 240px;
+  }
 
-    .controls {
-        flex-direction: column;
-        gap: 20px;
-    }
+  .arrow-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
 
-    .image-container {
-        height: 250px;
-    }
+  .controls {
+    flex-direction: column;
+    gap: 14px;
+  }
 }

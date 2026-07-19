@@ -1,65 +1,33 @@
-.notification{
-
-    position:fixed;
-
-    top:20px;
-
-    right:20px;
-
-    min-width:280px;
-
-    padding:15px 20px;
-
-    background:#22c55e;
-
-    color:white;
-
-    font-weight:600;
-
-    border-radius:12px;
-
-    box-shadow:0 10px 25px rgba(0,0,0,.2);
-
-    z-index:99999;
-
-    animation:slideIn .4s ease;
+.toast-notification {
+  position: fixed;
+  bottom: 28px;
+  right: 24px;
+  min-width: 280px;
+  max-width: 360px;
+  padding: 14px 20px;
+  background: #1e293b;
+  color: white;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideUp 0.35s ease, fadeOut 0.4s ease 2.1s forwards;
 }
 
-@keyframes slideIn{
-
-    from{
-
-        opacity:0;
-
-        transform:translateX(100px);
-
-    }
-
-    to{
-
-        opacity:1;
-
-        transform:translateX(0);
-
-    }
-
+.toast-message {
+  flex: 1;
 }
-.notification{
 
-    animation:
-        slideIn .4s ease,
-        fadeOut .5s ease 2s forwards;
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
-@keyframes fadeOut{
 
-    from{
-
-        opacity:1;
-    }
-
-    to{
-
-        opacity:0;
-    }
-
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; pointer-events: none; }
 }

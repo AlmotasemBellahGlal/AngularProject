@@ -1,44 +1,46 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 
 @Component({
   selector: 'app-slide-show',
   imports: [],
   templateUrl: './slide-show.html',
-  styleUrl: './slide-show.css',
+  styleUrl: './slide-show.css'
 })
-export class SlideShow {
+export class SlideShow implements OnDestroy {
   images: string[] = [
     'assets/Images/1.jpg',
     'assets/Images/2.jpg',
     'assets/Images/3.jpg',
-    'assets/Images/4.jpg',
-  ]
+    'assets/Images/4.jpg'
+  ];
   currentIndex: number = 0;
- next(){
-  if(this.currentIndex < this.images.length - 1){
-    this.currentIndex++;
-  } else {
-    this.currentIndex = 0;
+  private intervalId: any = null;
+
+  next() {
+    this.currentIndex = (this.currentIndex + 1) % this.images.length;
   }
- }
- previous(){
-  if(this.currentIndex > 0){
-    this.currentIndex--;
-  } else {
-    this.currentIndex = this.images.length - 1;
+
+  previous() {
+    this.currentIndex = (this.currentIndex - 1 + this.images.length) % this.images.length;
   }
- }
- goTo(index: number){
-  this.currentIndex = index;
- }
- intervalId: any;
- start(){
-   clearInterval(this.intervalId);
-  this.intervalId = setInterval(() => {
-    this.next();
-  }, 2000);
- }
- stop(){
-  clearInterval(this.intervalId);
- }
+
+  goTo(index: number) {
+    this.currentIndex = index;
+  }
+
+  start() {
+    this.stop(); // clear any existing interval first
+    this.intervalId = setInterval(() => this.next(), 2500);
+  }
+
+  stop() {
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+      this.intervalId = null;
+    }
+  }
+
+  ngOnDestroy() {
+    this.stop();
+  }
 }

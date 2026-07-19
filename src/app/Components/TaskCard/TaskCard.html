@@ -1,96 +1,67 @@
-<div
-  class="task-card"
-  [class.completed]="task.done">
+<article class="task-card" [class.completed]="task.done" [attr.aria-label]="'Task: ' + task.title">
 
-    <div class="card-header">
-
-        <h4>
-
-            {{task.title}}
-
-        </h4>
-
-<span
-  class="priority"
-  [ngClass]="{
-    'high': task.priority === 'high',
-    'medium': task.priority === 'medium',
-    'low': task.priority === 'low'
-  }">
-
-  {{task.priority}}
-
-</span>
-
-    </div>
-
-    <p class="description">
-
-        {{task.description}}
-
-    </p>
-
-    <div class="task-info">
-
-        <span>
-            📅 {{task.dueDate}}
-        </span>
-
-        <span>
-            🏷 {{task.category}}
-        </span>
-
-    </div>
-
-    @if(task.done){
-
-        <div class="status completed-status">
-
-            ✅ Completed
-
-        </div>
-
+  <div class="card-top">
+    <span
+      class="priority-badge"
+      [ngClass]="task.priority">
+      {{ task.priority | titlecase }}
+    </span>
+    @if(task.done) {
+      <span class="status-badge done">✅ Done</span>
+    } @else {
+      <span class="status-badge pending">⏳ Pending</span>
     }
-    @else {
+  </div>
 
-        <div class="status pending-status">
+  <h4 class="task-title">{{ task.title }}</h4>
+  <p class="task-description">{{ task.description }}</p>
 
-            ⏳ Pending
-
-        </div>
-
+  <div class="task-meta">
+    @if(task.dueDate) {
+      <span class="meta-item">📅 {{ task.dueDate }}</span>
     }
+    <span class="meta-item">🏷️ {{ task.category | titlecase }}</span>
+  </div>
 
-    <div class="actions">
+  <div class="card-actions">
+    @if(!task.done) {
+      <button
+        class="btn btn-sm btn-success"
+        (click)="markDone()"
+        title="Mark as done"
+        aria-label="Mark task as done">
+        ✔ Done
+      </button>
+    }
+    <button
+      class="btn btn-sm btn-outline-secondary"
+      (click)="editCurrentTask()"
+      title="Edit task"
+      aria-label="Edit task">
+      ✏️ Edit
+    </button>
+    <button
+      class="btn btn-sm btn-outline-danger"
+      (click)="confirmDelete()"
+      title="Delete task"
+      aria-label="Delete task">
+      🗑️ Delete
+    </button>
+  </div>
 
-        @if(!task.done){
+</article>
 
-            <button
-              class="btn btn-success"
-              (click)="markDone()">
-
-              Mark Done
-
-            </button>
-
-        }
-
-        <button
-          class="btn btn-warning"
-          (click)="editCurrentTask()">
-
-          Edit
-
-        </button>
-
-        <button
-          class="btn btn-danger"
-          (click)="onDelete()">
-
-          Delete
-
-        </button>
-
+<!-- Confirm Delete Modal -->
+@if(showDeleteModal) {
+  <div class="modal-backdrop" (click)="cancelDelete()">
+    <div class="confirm-modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <div class="confirm-icon">⚠️</div>
+      <h5 id="deleteModalTitle">Delete Task?</h5>
+      <p>Are you sure you want to delete "<strong>{{ task.title }}</strong>"? This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-sm btn-outline-secondary" (click)="cancelDelete()">Cancel</button>
+        <button class="btn btn-sm btn-danger" (click)="onDelete()">Delete</button>
+      </div>
     </div>
-
-</div>
+  </div>
+}

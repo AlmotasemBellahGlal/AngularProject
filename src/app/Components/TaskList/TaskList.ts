@@ -4,8 +4,8 @@ import { Task } from '../../Models/task';
 
 @Component({
   selector: 'app-task-list',
-  templateUrl: './tasklist.html',
-  styleUrl: './tasklist.css',
+  templateUrl: './TaskList.html',
+  styleUrl: './TaskList.css',
   imports: [TaskCard]
 })
 export class TaskList {

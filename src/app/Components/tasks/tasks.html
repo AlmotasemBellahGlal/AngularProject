@@ -1,100 +1,90 @@
-<h2>My Tasks</h2>
-<div class="d-flex gap-2 mb-3">
+<div class="tasks-page">
 
+  <!-- Header -->
+  <div class="page-header d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+      <h2 class="page-title">My Tasks 📋</h2>
+      <p class="page-subtitle">{{ getFilteredTasks().length }} task(s) found</p>
+    </div>
+    <a routerLink="/form" class="btn-new-task">➕ New Task</a>
+  </div>
+
+  <!-- Error -->
+  @if(errorMessage) {
+    <div class="tasks-error" role="alert">
+      <span>⚠️</span> {{ errorMessage }}
+    </div>
+  }
+
+  <!-- Search -->
+  <div class="search-bar mb-3">
+    <span class="search-icon">🔍</span>
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Search tasks by title..."
+      [(ngModel)]="searchText"
+      (input)="currentPage = 1"
+      aria-label="Search tasks">
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-bar mb-4">
     <button
-
-        class="btn btn-primary"
-
-        (click)="changeFilter('all')">
-
-        All
-
+      class="filter-btn"
+      [class.active]="selectedFilter === 'all'"
+      (click)="changeFilter('all')">
+      All <span style="font-size:0.8rem; opacity:0.75">({{ tasks.length }})</span>
     </button>
-
     <button
-
-        class="btn btn-success"
-
-        (click)="changeFilter('completed')">
-
-        Completed
-
+      class="filter-btn"
+      [class.active]="selectedFilter === 'pending'"
+      (click)="changeFilter('pending')">
+      ⏳ Pending
     </button>
-
     <button
-
-        class="btn btn-warning"
-
-        (click)="changeFilter('pending')">
-
-        Pending
-
+      class="filter-btn"
+      [class.active]="selectedFilter === 'completed'"
+      (click)="changeFilter('completed')">
+      ✅ Completed
     </button>
+  </div>
 
-</div>
-<div class="mb-4">
-
-   <input
-
-    type="text"
-
-    class="form-control"
-
-    [(ngModel)]="searchText"
-
-    (input)="currentPage = 1"
->
-
-</div>
-<div class="row g-4">
-
-    @for(task of getPaginatedTasks(); track task.id){
-
-        <div class="col-lg-4 col-md-6">
-
-            <app-task-card
-
-                [task]="task"
-
-                (deleteTask)="deleteTask($event)"
-                (doneTask)="markAsDone($event)"
-
-                (editTask)="startEdit($event)">
-
-            </app-task-card>
-
+  <!-- Task Grid -->
+  @if(getFilteredTasks().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">📭</div>
+      <h4>No tasks found</h4>
+      @if(searchText) {
+        <p>No tasks match "<strong>{{ searchText }}</strong>". Try a different term.</p>
+      } @else if(selectedFilter !== 'all') {
+        <p>No {{ selectedFilter }} tasks yet.</p>
+      } @else {
+        <p>You haven't added any tasks yet.</p>
+        <a routerLink="/form" class="btn-create-empty">Create your first task 🚀</a>
+      }
+    </div>
+  } @else {
+    <div class="row g-4">
+      @for(task of getPaginatedTasks(); track task.id) {
+        <div class="col-xl-4 col-md-6">
+          <app-task-card
+            [task]="task"
+            (deleteTask)="deleteTask($event)"
+            (doneTask)="markAsDone($event)"
+            (editTask)="startEdit($event)">
+          </app-task-card>
         </div>
+      }
+    </div>
 
+    @if(getTotalPages() > 1) {
+      <div class="pagination-wrap">
+        <button class="btn-page" [disabled]="currentPage === 1" (click)="previousPage()" aria-label="Previous page">← Prev</button>
+        <span class="page-info">{{ currentPage }} / {{ getTotalPages() }}</span>
+        <button class="btn-page" [disabled]="currentPage === getTotalPages()" (click)="nextPage()" aria-label="Next page">Next →</button>
+      </div>
     }
-
-</div>
-<div class="d-flex justify-content-center gap-2 mt-4">
-
-<button
-    class="btn btn-outline-primary"
-    (click)="previousPage()">
-
-    Previous
-
-</button>
-
-<span
-    class="align-self-center">
-
-    Page {{currentPage}}
-
-    of
-
-    {{getTotalPages()}}
-
-</span>
-
-<button
-    class="btn btn-outline-primary"
-    (click)="nextPage()">
-
-    Next
-
-</button>
+  }
 
 </div>

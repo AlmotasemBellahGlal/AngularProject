@@ -1,100 +1,124 @@
-<div class="auth-container">
-  <div class="auth-card">
+<div class="auth-page">
 
-    <div class="text-center mb-4">
-      <div class="auth-icon">✨</div>
-      <h2 class="auth-title">Create Account</h2>
-      <p class="text-muted">Join TaskFlow and boost your productivity</p>
+  <!-- Left branding panel -->
+  <div class="auth-left">
+    <div class="auth-left-shapes">
+      <div class="auth-shape auth-shape-1"></div>
+      <div class="auth-shape auth-shape-2"></div>
     </div>
-
-    @if(errorMessage) {
-      <div class="alert alert-danger d-flex align-items-center gap-2 mb-3" role="alert">
-        <span>⚠️</span>
-        <span>{{ errorMessage }}</span>
+    <div class="auth-brand">🚀 TaskFlow</div>
+    <h2 class="auth-left-title">Start your <span>journey.</span></h2>
+    <p class="auth-left-desc">
+      Create your free account and take control of your tasks, goals, and time.
+    </p>
+    <div class="auth-features">
+      <div class="auth-feature-item">
+        <div class="auth-feature-icon">⚡</div>
+        <span>Get set up in under 60 seconds</span>
       </div>
-    }
-
-    <form [formGroup]="signupForm" (ngSubmit)="register()">
-
-      <div class="mb-3">
-        <label class="form-label fw-semibold" for="fullName">Full Name</label>
-        <input
-          id="fullName"
-          type="text"
-          class="form-control"
-          formControlName="fullName"
-          placeholder="John Doe"
-          autocomplete="name"
-          [class.is-invalid]="f['fullName'].invalid && f['fullName'].touched">
-        @if(f['fullName'].invalid && f['fullName'].touched) {
-          <div class="invalid-feedback">
-            @if(f['fullName'].errors?.['required']) { Full name is required. }
-            @else { Name must be at least 3 characters. }
-          </div>
-        }
+      <div class="auth-feature-item">
+        <div class="auth-feature-icon">🔒</div>
+        <span>Your data is private and secure</span>
       </div>
-
-      <div class="mb-3">
-        <label class="form-label fw-semibold" for="email">Email</label>
-        <input
-          id="email"
-          type="email"
-          class="form-control"
-          formControlName="email"
-          placeholder="you@example.com"
-          autocomplete="email"
-          [class.is-invalid]="f['email'].invalid && f['email'].touched">
-        @if(f['email'].invalid && f['email'].touched) {
-          <div class="invalid-feedback">Please enter a valid email address.</div>
-        }
+      <div class="auth-feature-item">
+        <div class="auth-feature-icon">🎯</div>
+        <span>Prioritize what matters most</span>
       </div>
-
-      <div class="mb-3">
-        <label class="form-label fw-semibold" for="password">Password</label>
-        <input
-          id="password"
-          type="password"
-          class="form-control"
-          formControlName="password"
-          placeholder="Min. 6 characters"
-          autocomplete="new-password"
-          [class.is-invalid]="f['password'].invalid && f['password'].touched">
-        @if(f['password'].invalid && f['password'].touched) {
-          <div class="invalid-feedback">
-            @if(f['password'].errors?.['required']) { Password is required. }
-            @else { Password must be at least 6 characters. }
-          </div>
-        }
-      </div>
-
-      <div class="mb-4">
-        <label class="form-label fw-semibold" for="confirmPassword">Confirm Password</label>
-        <input
-          id="confirmPassword"
-          type="password"
-          class="form-control"
-          formControlName="confirmPassword"
-          placeholder="Repeat your password"
-          autocomplete="new-password"
-          [class.is-invalid]="(f['confirmPassword'].touched && signupForm.errors?.['passwordMismatch'])">
-        @if(f['confirmPassword'].touched && signupForm.errors?.['passwordMismatch']) {
-          <div class="invalid-feedback d-block">Passwords do not match.</div>
-        }
-      </div>
-
-      <button
-        class="btn btn-primary w-100 btn-lg"
-        type="submit"
-        [disabled]="signupForm.invalid">
-        Create Account
-      </button>
-
-    </form>
-
-    <div class="text-center mt-4">
-      <span class="text-muted">Already have an account?</span>
-      <a routerLink="/login" class="ms-1 fw-semibold">Login</a>
     </div>
-
   </div>
+
+  <!-- Right form panel -->
+  <div class="auth-right">
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <h2>Create account</h2>
+        <p>Fill in your details to get started</p>
+      </div>
+
+      @if(errorMessage) {
+        <div class="auth-error">
+          <span>⚠️</span> {{ errorMessage }}
+        </div>
+      }
+
+      <form [formGroup]="signupForm" (ngSubmit)="register()">
+
+        <div class="mb-3">
+          <label class="form-label" for="fullName">Full Name</label>
+          <input
+            id="fullName"
+            type="text"
+            class="form-control"
+            formControlName="fullName"
+            placeholder="John Doe"
+            autocomplete="name"
+            [class.is-invalid]="f['fullName'].invalid && f['fullName'].touched">
+          @if(f['fullName'].invalid && f['fullName'].touched) {
+            <div class="invalid-feedback">
+              @if(f['fullName'].errors?.['required']) { Full name is required. }
+              @else { Name must be at least 3 characters. }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="regEmail">Email</label>
+          <input
+            id="regEmail"
+            type="email"
+            class="form-control"
+            formControlName="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            [class.is-invalid]="f['email'].invalid && f['email'].touched">
+          @if(f['email'].invalid && f['email'].touched) {
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="regPassword">Password</label>
+          <input
+            id="regPassword"
+            type="password"
+            class="form-control"
+            formControlName="password"
+            placeholder="Min. 6 characters"
+            autocomplete="new-password"
+            [class.is-invalid]="f['password'].invalid && f['password'].touched">
+          @if(f['password'].invalid && f['password'].touched) {
+            <div class="invalid-feedback">
+              @if(f['password'].errors?.['required']) { Password is required. }
+              @else { Password must be at least 6 characters. }
+            </div>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" for="confirmPassword">Confirm Password</label>
+          <input
+            id="confirmPassword"
+            type="password"
+            class="form-control"
+            formControlName="confirmPassword"
+            placeholder="Repeat your password"
+            autocomplete="new-password"
+            [class.is-invalid]="f['confirmPassword'].touched && signupForm.errors?.['passwordMismatch']">
+          @if(f['confirmPassword'].touched && signupForm.errors?.['passwordMismatch']) {
+            <div class="invalid-feedback d-block">Passwords do not match.</div>
+          }
+        </div>
+
+        <button type="submit" class="btn-auth" [disabled]="signupForm.invalid">
+          Create account →
+        </button>
+
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a routerLink="/login">Sign in</a>
+      </div>
+    </div>
+  </div>
+
 </div>
